@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>PIXEL &amp; CODE — From Pixels to Possibilities</title>
+<meta name="description" content="PIXEL & CODE is a creative website design and development studio building small, medium and large business websites, landing pages and redesigns.">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0A0A0A;--white:#F7F6F3;--orange:#FF7138;--orange-d:#E0561C;--grey:#A5A5A5;
+  --ink-2:#161616;--ink-3:#222;--line-d:rgba(255,255,255,.12);--line-l:#E4E2DC;
+  --ease:cubic-bezier(.16,1,.3,1);--r-card:1.75rem;--r-pill:9999px;
+  --container:76rem;
+}
+html{font-size:16px;-webkit-font-smoothing:antialiased;scroll-behavior:auto}
+body{background:var(--white);color:var(--black);font-family:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.55;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul,ol{list-style:none}
+input,select,textarea{font:inherit}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:1rem;top:1rem;z-index:500;background:var(--black);color:#fff;padding:.6rem 1rem;border-radius:.75rem;transform:translateY(-250%);transition:transform .3s}
+.skip:focus{transform:none}
+.wrap{max-width:var(--container);margin-inline:auto;padding-inline:1.25rem}
+@media(min-width:720px){.wrap{padding-inline:2rem}}
+section{position:relative;padding-block:5rem}
+@media(min-width:1024px){section{padding-block:7rem}}
+.eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-size:.8125rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--orange-d)}
+.eyebrow::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--orange)}
+.dark .eyebrow{color:var(--orange)}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.05;font-weight:600}
+.h2{font-size:clamp(2rem,5vw,3.25rem);margin-top:1rem;max-width:20ch}
+.lead{font-size:clamp(1rem,1.6vw,1.125rem);color:#4a4a4a;max-width:52ch;margin-top:1.25rem}
+.dark{background:var(--black);color:var(--white)}
+.dark .lead{color:#b9b9b9}
+
+/* Loader */
+#loader{position:fixed;inset:0;z-index:400;background:var(--black);color:var(--white);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.25rem;border-radius:0 0 2rem 2rem;transition:transform .9s var(--ease)}
+#loader.out{transform:translateY(-100%)}
+#loader .mark{font-size:clamp(1.6rem,5vw,2.4rem);font-weight:700;letter-spacing:-.03em;display:flex;align-items:center;gap:.6rem}
+#loader .mark small{display:block;font-size:.8rem;font-weight:400;color:var(--grey);letter-spacing:0;margin-top:.2rem}
+#loader .track{width:min(20rem,70vw);height:2px;background:var(--line-d);border-radius:2px;overflow:hidden}
+#loader .fill{height:100%;width:0;background:var(--orange)}
+#loader .meta{width:min(20rem,70vw);display:flex;justify-content:space-between;font-size:.75rem;color:var(--grey);letter-spacing:.06em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+body.loading{overflow:hidden}
+
+/* Logo */
+.logo{display:inline-flex;align-items:center;gap:.55rem;font-weight:700;letter-spacing:-.02em;font-size:1.05rem;white-space:nowrap}
+.logo .sym{width:1.6rem;height:1.6rem;flex:none}
+.logo .amp{color:var(--orange)}
+
+/* Header */
+header.top{position:fixed;inset-inline:0;top:0;z-index:100;transition:background .4s,backdrop-filter .4s,box-shadow .4s}
+header.top.scrolled{background:rgba(247,246,243,.85);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line-l)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:4.5rem;gap:1rem}
+header.top .logo{color:var(--black)}
+header.top:not(.scrolled) .logo{color:var(--white)}
+nav.desk{display:none}
+nav.desk ul{display:flex;gap:2rem;font-size:.9rem;font-weight:500}
+nav.desk a{position:relative;padding-block:.4rem;transition:color .3s}
+nav.desk a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--orange);transition:width .4s var(--ease)}
+nav.desk a:hover::after,nav.desk a[aria-current="true"]::after{width:100%}
+@media(min-width:960px){nav.desk{display:block}}
+header.top:not(.scrolled) nav.desk a{color:rgba(255,255,255,.85)}
+.hbtns{display:flex;align-items:center;gap:.6rem}
+.btn-menu{width:2.75rem;height:2.75rem;border-radius:var(--r-pill);display:grid;place-items:center;border:1px solid var(--line-d);background:rgba(255,255,255,.08);color:inherit;backdrop-filter:blur(6px)}
+header.top.scrolled .btn-menu{border-color:var(--line-l);background:#fff;color:var(--black)}
+.btn-menu span{display:block;width:1.1rem;height:2px;background:currentColor;position:relative;transition:transform .35s var(--ease)}
+.btn-menu span::before,.btn-menu span::after{content:"";position:absolute;left:0;width:100%;height:2px;background:currentColor;transition:transform .35s var(--ease)}
+.btn-menu span::before{top:-5px}.btn-menu span::after{top:5px}
+.btn-menu[aria-expanded="true"] span{background:transparent}
+.btn-menu[aria-expanded="true"] span::before{transform:translateY(5px) rotate(45deg)}
+.btn-menu[aria-expanded="true"] span::after{transform:translateY(-5px) rotate(-45deg)}
+.btn-cta-s{display:none}
+@media(min-width:960px){.btn-cta-s{display:inline-flex}}
+
+/* Buttons */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:.95rem 1.5rem;border-radius:var(--r-pill);font-size:.95rem;font-weight:600;transition:transform .4s var(--ease),background .3s,color .3s,box-shadow .3s;will-change:transform;white-space:nowrap}
+.btn-o{background:var(--orange);color:var(--black);box-shadow:0 10px 30px -10px rgba(255,113,56,.7)}
+.btn-o:hover{background:#ff8452;box-shadow:0 16px 40px -12px rgba(255,113,56,.85)}
+.btn-k{background:var(--black);color:var(--white)}
+.btn-k:hover{background:#262626}
+.btn-g{border:1px solid currentColor;color:inherit;background:transparent}
+.btn-g:hover{background:rgba(127,127,127,.12)}
+.btn svg{width:1rem;height:1rem;transition:transform .4s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.dark .btn-g{color:var(--white)}
+
+/* Hero */
+#hero{min-height:100svh;display:flex;align-items:center;background:var(--black);color:var(--white);overflow:hidden;padding:7.5rem 0 4.5rem;isolation:isolate}
+#hero .bg{position:absolute;inset:0;z-index:-1;overflow:hidden;perspective:1100px}
+#hero .grid{position:absolute;left:50%;top:50%;width:200%;height:200%;transform:translate(-50%,-50%) rotateX(62deg) rotateZ(-8deg);background-image:linear-gradient(rgba(255,113,56,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(255,113,56,.22) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 60% 40%,#000 0%,transparent 65%);animation:drift 26s linear infinite;will-change:background-position}
+#hero .orb{position:absolute;width:26rem;height:26rem;right:-6rem;top:8%;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFB38F,#FF7138 35%,#3a1a0e 72%,transparent 74%);filter:blur(1px);box-shadow:0 0 120px rgba(255,113,56,.35);animation:float 9s ease-in-out infinite}
+#hero .cube{position:absolute;left:8%;bottom:14%;width:5.5rem;height:5.5rem;border:1.5px solid rgba(255,113,56,.6);transform-style:preserve-3d;animation:spin 18s linear infinite}
+#hero .cube::after{content:"";position:absolute;inset:0;border:1.5px solid rgba(165,165,165,.35);transform:translateZ(3rem) scale(.6)}
+@keyframes drift{to{background-position:0 56px}}
+@keyframes float{50%{transform:translateY(-22px)}}
+@keyframes spin{to{transform:rotateX(360deg) rotateY(360deg)}}
+#hero .inner{display:grid;gap:2.25rem;position:relative}
+#hero h1{font-size:clamp(2.4rem,7.2vw,5.2rem);font-weight:700;letter-spacing:-.035em;line-height:1;max-width:14ch}
+#hero h1 .line{display:block;overflow:hidden;padding-bottom:.08em}
+#hero h1 .line span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--ease)}
+#hero.ready h1 .line span{transform:none}
+#hero h1 .line:nth-child(2) span{transition-delay:.08s}#hero h1 .line:nth-child(3) span{transition-delay:.16s}
+#hero .desc{max-width:44ch;color:#bdbdbd;font-size:clamp(1rem,1.7vw,1.15rem)}
+#hero .btns{display:flex;flex-wrap:wrap;gap:.75rem}
+#hero .eyebrow{color:var(--orange)}
+.hfade{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+#hero.ready .hfade{opacity:1;transform:none}
+#hero.ready .hfade.d1{transition-delay:.25s}#hero.ready .hfade.d2{transition-delay:.4s}#hero.ready .hfade.d3{transition-delay:.55s}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.5rem .6rem;font-size:.8rem;color:#9a9a9a}
+.hero-tags span{border:1px solid var(--line-d);border-radius:var(--r-pill);padding:.35rem .8rem}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
+
+/* About */
+.split{display:grid;gap:3rem;align-items:center}
+@media(min-width:960px){.split{grid-template-columns:1.05fr 1fr;gap:5rem}}
+.about-points{display:grid;gap:1.25rem;margin-top:2.25rem}
+.about-points li{display:grid;grid-template-columns:2.5rem 1fr;gap:1rem;align-items:start}
+.ico{width:2.5rem;height:2.5rem;border-radius:.9rem;display:grid;place-items:center;background:var(--black);color:var(--orange)}
+.ico svg{width:1.2rem;height:1.2rem}
+.about-points strong{display:block;font-weight:600;margin-bottom:.15rem}
+.about-points span{color:#555;font-size:.95rem}
+.stat-row{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:0}
+.tile{background:#fff;border:1px solid var(--line-l);border-radius:var(--r-card);padding:1.6rem;transition:transform .5s var(--ease),box-shadow .5s,border-color .3s}
+.tile:hover{transform:translateY(-4px);box-shadow:0 24px 50px -28px rgba(10,10,10,.35);border-color:#d9d6cf}
+.tile b{display:block;font-size:1.05rem;margin-bottom:.4rem}
+.tile p{font-size:.9rem;color:#555}
+.tile .n{font-size:2rem;font-weight:700;letter-spacing:-.03em;color:var(--black);line-height:1}
+
+/* Services */
+.svc-grid{display:grid;gap:1rem;margin-top:3rem;grid-template-columns:1fr}
+@media(min-width:620px){.svc-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.svc-grid{grid-template-columns:repeat(4,1fr)}}
+.svc{position:relative;padding:1.6rem;border-radius:var(--r-card);background:#fff;border:1px solid var(--line-l);overflow:hidden;transition:transform .5s var(--ease),border-color .3s,box-shadow .5s;min-height:12rem;display:flex;flex-direction:column;gap:.7rem}
+.svc::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(255,113,56,.16),transparent 55%);opacity:0;transition:opacity .4s}
+.svc:hover{transform:translateY(-6px);border-color:#e7b9a4;box-shadow:0 30px 60px -36px rgba(255,113,56,.5)}
+.svc:hover::before{opacity:1}
+.svc .ico{position:relative}
+.svc h3{font-size:1.1rem;position:relative}
+.svc p{font-size:.9rem;color:#555;position:relative}
+.svc .ico svg{transition:transform .5s var(--ease)}
+.svc:hover .ico svg{transform:rotate(-8deg) scale(1.1)}
+
+/* Process */
+.steps{display:grid;gap:0;margin-top:3rem;counter-reset:s}
+@media(min-width:900px){.steps{grid-template-columns:repeat(4,1fr);gap:1.5rem}}
+.step{padding:1.75rem 0;border-top:1px solid var(--line-d);position:relative}
+@media(min-width:900px){.step{padding:1.75rem 0 0}}
+.step .k{font-size:.8rem;font-weight:600;color:var(--orange);letter-spacing:.06em}
+.step h3{font-size:1.3rem;margin:.6rem 0 .5rem}
+.step p{font-size:.92rem;color:#b5b5b5}
+
+/* Portfolio */
+.pf-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.5rem}
+.pf-grid{display:grid;gap:1.25rem;margin-top:3rem}
+@media(min-width:760px){.pf-grid{grid-template-columns:1fr 1fr}}
+.pcard{position:relative;display:flex;flex-direction:column;border-radius:var(--r-card);overflow:hidden;background:var(--ink-2);color:#fff;min-height:23rem;transform-style:preserve-3d;transition:transform .5s var(--ease),box-shadow .5s;text-align:left;width:100%;border:1px solid var(--line-d)}
+.pcard:hover{box-shadow:0 40px 70px -30px rgba(0,0,0,.6)}
+.pcard .thumb{position:relative;flex:1;min-height:12rem;overflow:hidden}
+.pcard .thumb .shape{position:absolute;inset:0;transition:transform 1s var(--ease)}
+.pcard:hover .thumb .shape{transform:scale(1.06)}
+.pcard .body{padding:1.4rem 1.5rem 1.6rem;display:grid;gap:.5rem;position:relative;background:var(--ink-2)}
+.pcard .cat{font-size:.75rem;letter-spacing:.07em;text-transform:uppercase;color:#9a9a9a}
+.pcard h3{font-size:1.6rem}
+.pcard p{color:#b9b9b9;font-size:.93rem}
+.pcard .open{display:inline-flex;align-items:center;gap:.4rem;margin-top:.4rem;font-weight:600;color:var(--orange);font-size:.92rem}
+.pcard .open svg{transition:transform .4s var(--ease)}
+.pcard:hover .open svg{transform:translate(3px,-3px)}
+.pcard .tag{position:absolute;top:1rem;left:1rem;background:rgba(10,10,10,.7);backdrop-filter:blur(6px);border:1px solid var(--line-d);border-radius:var(--r-pill);padding:.3rem .75rem;font-size:.72rem;letter-spacing:.04em;color:#ddd;z-index:2}
+.note{font-size:.85rem;color:#8e8e8e;margin-top:1.75rem}
+
+/* Pricing */
+.price-grid{display:grid;gap:1.25rem;margin-top:3rem}
+@media(min-width:900px){.price-grid{grid-template-columns:repeat(3,1fr);align-items:stretch}}
+.plan{position:relative;background:#fff;border:1px solid var(--line-l);border-radius:2rem;padding:2rem 1.8rem;display:flex;flex-direction:column;gap:1rem;transition:transform .5s var(--ease),box-shadow .5s,border-color .3s;cursor:pointer}
+.plan:hover{transform:translateY(-6px);box-shadow:0 30px 60px -34px rgba(10,10,10,.4)}
+.plan[aria-checked="true"]{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange),0 30px 60px -34px rgba(255,113,56,.5)}
+.plan.featured{background:var(--black);color:var(--white);border-color:var(--black)}
+.plan .badge{position:absolute;top:-.75rem;right:1.5rem;background:var(--orange);color:var(--black);font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:.3rem .75rem;border-radius:var(--r-pill)}
+.plan h3{font-size:1.35rem}
+.plan .who{font-size:.9rem;color:#666}
+.plan.featured .who{color:#b5b5b5}
+.plan .price{display:grid;gap:.25rem;margin-top:.5rem}
+.plan .inr{font-size:2.6rem;font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.plan .usd{font-size:1rem;color:#666;font-variant-numeric:tabular-nums}
+.plan.featured .usd{color:#b5b5b5}
+.plan ul{display:grid;gap:.55rem;font-size:.92rem;margin-top:.4rem}
+.plan li{display:flex;gap:.6rem;align-items:flex-start}
+.plan li::before{content:"";flex:none;width:.45rem;height:.45rem;border-radius:50%;background:var(--orange);margin-top:.5rem}
+.plan .select{margin-top:auto;padding-top:1rem}
+.plan .select .btn{width:100%}
+.plan[aria-checked="true"] .sel{color:var(--orange);font-weight:600}
+.pricing-note{margin-top:1.5rem;font-size:.9rem;color:#555}
+.compare-wrap{margin-top:4rem;overflow-x:auto;border-radius:var(--r-card);border:1px solid var(--line-l);background:#fff;-webkit-overflow-scrolling:touch}
+table.cmp{width:100%;border-collapse:collapse;min-width:44rem;font-size:.92rem}
+.cmp th,.cmp td{padding:1.1rem 1.2rem;text-align:left;border-bottom:1px solid var(--line-l);vertical-align:top}
+.cmp thead th{background:var(--black);color:var(--white);font-weight:600;font-size:.9rem}
+.cmp thead th:first-child{border-top-left-radius:var(--r-card)}
+.cmp thead th:last-child{border-top-right-radius:var(--r-card)}
+.cmp tbody th{font-weight:600;background:#faf9f6;width:14rem}
+.cmp td.v{color:#333}
+.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+.cmp .cta-cell .btn{padding:.6rem 1rem;font-size:.85rem;min-width:8rem}
+.cmp .inr-s{font-weight:700;font-size:1.05rem;display:block;font-variant-numeric:tabular-nums}
+.cmp .usd-s{font-size:.82rem;color:#666}
+.cmp tbody tr:hover td{background:#fdfcfa}
+
+/* Estimate / package picker */
+.picker-hint{font-size:.9rem;color:#555;margin-top:.5rem}
+
+/* Contact & enquiry */
+.contact-grid{display:grid;gap:3rem}
+@media(min-width:960px){.contact-grid{grid-template-columns:1fr 1.1fr;gap:5rem}}
+.channel{display:grid;gap:1rem;margin-top:2rem}
+.chan{display:flex;align-items:center;gap:1rem;padding:1.1rem 1.25rem;border-radius:1.25rem;border:1px solid var(--line-d);background:rgba(255,255,255,.03);transition:background .3s,border-color .3s,transform .4s var(--ease)}
+.chan:hover{background:rgba(255,255,255,.07);border-color:rgba(255,113,56,.5);transform:translateX(4px)}
+.chan .ico{background:var(--orange);color:var(--black)}
+.chan small{display:block;color:#9a9a9a;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
+.chan b{font-weight:600;word-break:break-all}
+.chan.ph b{color:#7b7b7b;font-weight:500}
+.form-card{background:#fff;color:var(--black);border-radius:2rem;padding:2rem 1.5rem;box-shadow:0 40px 80px -40px rgba(0,0,0,.45)}
+@media(min-width:640px){.form-card{padding:2.5rem}}
+.steps-ind{display:flex;gap:.5rem;margin-bottom:1.5rem}
+.steps-ind i{flex:1;height:4px;border-radius:4px;background:#e6e3dc;transition:background .4s}
+.steps-ind i.on{background:var(--orange)}
+.stepcount{font-size:.8rem;color:#666;letter-spacing:.04em;text-transform:uppercase}
+.form-card h3{font-size:1.5rem;margin:.35rem 0 1.25rem}
+.field{display:grid;gap:.4rem;margin-bottom:1.1rem}
+.field label,.field .lbl{font-size:.82rem;font-weight:600;color:#333}
+.field input,.field select,.field textarea{width:100%;padding:.85rem 1rem;border:1px solid #d9d6cf;border-radius:1rem;background:#fff;font-size:.95rem;color:var(--black);transition:border-color .25s,box-shadow .25s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 4px rgba(255,113,56,.18)}
+.field textarea{resize:vertical;min-height:7rem}
+.field [aria-invalid="true"]{border-color:#c0392b}
+.err{min-height:1.1em;font-size:.8rem;color:#b3261e}
+.hint{font-size:.8rem;color:#666}
+.form-actions{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:space-between;align-items:center;margin-top:1.25rem}
+.form-actions .btn-back{background:transparent;color:var(--black);border:1px solid #d9d6cf}
+.review{display:grid;gap:.6rem;margin:1rem 0 1.25rem;padding:1.1rem;border-radius:1.25rem;background:#faf9f6;border:1px solid var(--line-l);font-size:.92rem}
+.review div{display:grid;grid-template-columns:8.5rem 1fr;gap:.6rem}
+.review dt{color:#666}
+.review dd{word-break:break-word}
+.delivery{display:grid;gap:.75rem;margin-top:1rem}
+.delivery .btn{width:100%}
+.disclaim{font-size:.82rem;color:#555;margin-top:1rem}
+.confirm{display:none;text-align:left}
+.confirm.show{display:block}
+.confirm h3{margin-top:.4rem}
+
+/* Footer */
+footer{background:var(--black);color:var(--white);padding:4.5rem 0 2.5rem;position:relative;overflow:hidden}
+.foot-top{display:grid;gap:2.5rem}
+@media(min-width:900px){.foot-top{grid-template-columns:1.3fr 1fr 1fr 1fr}}
+footer h4{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#8e8e8e;margin-bottom:1rem;font-weight:600}
+footer li{margin-bottom:.6rem}
+footer a{color:#d7d7d7;font-size:.94rem;transition:color .3s}
+footer a:hover{color:var(--orange)}
+.foot-tag{color:#9a9a9a;font-size:.92rem;margin-top:1rem;max-width:30ch}
+.foot-bottom{margin-top:3.5rem;padding-top:1.75rem;border-top:1px solid var(--line-d);display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font-size:.82rem;color:#8e8e8e}
+.foot-bottom a{color:#8e8e8e;margin-left:1.25rem}
+
+/* Mobile menu */
+#mmenu{position:fixed;inset:0;z-index:200;background:var(--black);color:var(--white);display:flex;flex-direction:column;padding:0 1.25rem;opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility .45s;overflow-y:auto;overscroll-behavior:contain}
+#mmenu.open{opacity:1;visibility:visible}
+#mmenu .mtop{display:flex;justify-content:space-between;align-items:center;height:4.5rem;flex:none}
+#mmenu nav{flex:1;display:flex;flex-direction:column;justify-content:center;gap:.25rem;padding-block:2rem}
+#mmenu nav a{font-size:clamp(2rem,9vw,3rem);font-weight:700;letter-spacing:-.03em;padding:.35rem 0;display:flex;gap:1rem;align-items:baseline;opacity:0;transform:translateY(20px);transition:opacity .5s var(--ease),transform .6s var(--ease),color .3s}
+#mmenu.open nav a{opacity:1;transform:none}
+#mmenu.open nav a:nth-child(1){transition-delay:.12s}#mmenu.open nav a:nth-child(2){transition-delay:.17s}#mmenu.open nav a:nth-child(3){transition-delay:.22s}#mmenu.open nav a:nth-child(4){transition-delay:.27s}#mmenu.open nav a:nth-child(5){transition-delay:.32s}#mmenu.open nav a:nth-child(6){transition-delay:.37s}
+#mmenu nav a:hover,#mmenu nav a:focus-visible{color:var(--orange)}
+#mmenu nav small{font-size:.8rem;font-weight:500;color:#7a7a7a;padding-top:.5rem}
+#mmenu .mfoot{flex:none;padding-block:1.5rem 2rem;border-top:1px solid var(--line-d);display:grid;gap:.9rem;font-size:.9rem;color:#9a9a9a}
+#mmenu .mfoot a{color:var(--white)}
+#mmenu .btn{width:100%}
+
+/* Modal */
+.modal{position:fixed;inset:0;z-index:300;display:flex;align-items:flex-end;justify-content:center;padding:0;background:rgba(10,10,10,.6);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility .4s}
+.modal.open{opacity:1;visibility:visible}
+@media(min-width:720px){.modal{align-items:center;padding:1.5rem}}
+.modal-panel{position:relative;width:100%;max-width:44rem;max-height:92vh;overflow-y:auto;background:var(--white);border-radius:2rem 2rem 0 0;padding:2rem 1.25rem 2.25rem;transform:translateY(40px);transition:transform .6s var(--ease);color:var(--black);overscroll-behavior:contain}
+@media(min-width:720px){.modal-panel{border-radius:2rem;padding:2.5rem;transform:translateY(24px) scale(.98)}}
+.modal.open .modal-panel{transform:none}
+.modal-x{position:absolute;right:1rem;top:1rem;width:2.5rem;height:2.5rem;border-radius:var(--r-pill);display:grid;place-items:center;background:#ece9e2;z-index:2}
+.modal-x:hover{background:#e0ddd5}
+.proj-shot{border-radius:1.25rem;overflow:hidden;aspect-ratio:16/9;position:relative;margin-top:1rem}
+.proj-shot .shape{position:absolute;inset:0}
+.proj-shot .tagc{position:absolute;left:1rem;bottom:1rem;background:rgba(10,10,10,.75);color:#fff;font-size:.75rem;border-radius:var(--r-pill);padding:.3rem .8rem}
+.proj-info{display:grid;gap:1.25rem;margin-top:1.5rem}
+@media(min-width:720px){.proj-info{grid-template-columns:1fr 1fr}}
+.proj-info h4{font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:#777;margin-bottom:.5rem}
+.proj-info p,.proj-info li{font-size:.95rem;color:#333}
+.proj-info ul{display:grid;gap:.4rem}
+.proj-info ul li::before{content:"— ";color:var(--orange)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chips span{border:1px solid #d9d6cf;border-radius:var(--r-pill);padding:.3rem .75rem;font-size:.82rem;color:#333}
+.concept-note{margin-top:1.25rem;font-size:.85rem;color:#555;background:#f3f1ec;border-radius:1rem;padding:.8rem 1rem}
+.modal-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.info-modal h3{font-size:1.5rem;margin-bottom:1rem}
+.info-modal p{font-size:.95rem;color:#333;margin-bottom:.9rem}
+
+.toast{position:fixed;left:50%;bottom:1.25rem;transform:translate(-50%,140%);background:var(--black);color:#fff;padding:.8rem 1.2rem;border-radius:var(--r-pill);font-size:.9rem;z-index:350;transition:transform .5s var(--ease);max-width:calc(100vw - 2rem);text-align:center}
+.toast.show{transform:translate(-50%,0)}
+
+/* Reduced motion */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0ms!important}
+  .rv,.hfade,#hero h1 .line span{opacity:1!important;transform:none!important}
+  #hero .bg{display:none}
+}
+.wa-fl{position:fixed;right:1rem;bottom:1rem;z-index:90;width:3.25rem;height:3.25rem;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px -10px rgba(37,211,102,.7);transition:transform .4s var(--ease)}
+.wa-fl:hover{transform:scale(1.08)}
+.wa-fl svg{width:1.6rem;height:1.6rem}
+body.modal-open .wa-fl{opacity:0;pointer-events:none}
+.wa-fl{transition:transform .4s var(--ease),opacity .3s}
+/* FAQ */
+.faq{margin-top:3rem;display:grid;gap:.75rem;max-width:52rem}
+.faq details{background:#fff;border:1px solid var(--line-l);border-radius:1.25rem;padding:0 1.25rem;transition:border-color .3s,box-shadow .3s}
+.faq details[open]{border-color:#e7b9a4;box-shadow:0 18px 36px -28px rgba(255,113,56,.6)}
+.faq summary{list-style:none;cursor:pointer;padding:1.15rem 0;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--orange);transition:transform .4s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 1.2rem;color:#555;font-size:.95rem}
+</style>
+</head>
+<body class="loading">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Loader -->
+<div id="loader" role="status" aria-live="polite">
+  <div class="mark">
+    <svg class="sym" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="12" height="12" fill="#FF7138"/><rect x="18" y="2" width="12" height="12" fill="#F7F6F3"/><rect x="2" y="18" width="12" height="12" fill="#F7F6F3"/><rect x="18" y="18" width="12" height="12" fill="#FF7138"/></svg>
+    <div>PIXEL<span class="amp"> &amp; </span>CODE<small>From Pixels to Possibilities.</small></div>
+  </div>
+  <div class="track"><div class="fill" id="lf"></div></div>
+  <div class="meta"><span>Loading</span><span id="ln">0%</span></div>
+</div>
+
+<!-- Header -->
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a href="#hero" class="logo" aria-label="PIXEL &amp; CODE home">
+      <svg class="sym" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="12" height="12" fill="#FF7138"/><rect x="18" y="2" width="12" height="12" fill="currentColor"/><rect x="2" y="18" width="12" height="12" fill="currentColor"/><rect x="18" y="18" width="12" height="12" fill="#FF7138"/></svg>
+      <span>PIXEL<span class="amp"> &amp; </span>CODE</span>
+    </a>
+    <nav class="desk" aria-label="Primary">
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#portfolio">Work</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="hbtns">
+      <button class="btn btn-o btn-cta-s magnetic" data-open-enquiry>Start a Project</button>
+      <button class="btn-menu" id="menuBtn" aria-expanded="false" aria-controls="mmenu" aria-label="Open menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div id="mmenu" role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden="true">
+  <div class="wrap mtop" style="width:100%">
+    <span class="logo" style="color:#fff">PIXEL<span class="amp"> &amp; </span>CODE</span>
+    <button class="btn-menu" id="menuClose" aria-label="Close menu" style="color:#fff;border-color:var(--line-d)"><span style="transform:rotate(45deg)"></span></button>
+  </div>
+  <nav class="wrap" aria-label="Mobile">
+    <a href="#services" data-link><small>01</small>Services</a>
+    <a href="#process" data-link><small>02</small>Process</a>
+    <a href="#portfolio" data-link><small>03</small>Work</a>
+    <a href="#pricing" data-link><small>04</small>Pricing</a>
+    <a href="#faq" data-link><small>05</small>FAQ</a>
+    <a href="#contact" data-link><small>06</small>Contact</a>
+  </nav>
+  <div class="wrap mfoot">
+    <a href="#" data-open-enquiry class="btn btn-o">Start a Project</a>
+    <span>Gmail: <a href="mailto:Pixelcode3125@gmail.com">Pixelcode3125@gmail.com</a></span>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- Hero -->
+<section id="hero" class="dark" aria-labelledby="heroTitle">
+  <div class="bg" aria-hidden="true">
+    <div class="grid"></div>
+    <div class="orb"></div>
+    <div class="cube"></div>
+  </div>
+  <div class="wrap inner">
+    <span class="eyebrow hfade d1">YOUR IDEAS. OUR CODE.</span>
+    <h1 id="heroTitle" aria-label="We build websites that make businesses stand out.">
+      <span class="line"><span>We build websites</span></span>
+      <span class="line"><span>that make businesses</span></span>
+      <span class="line"><span>stand out.</span></span>
+    </h1>
+    <p class="desc hfade d2">From simple business websites to complete digital experiences, PIXEL &amp; CODE turns your ideas into professional websites.</p>
+    <div class="btns hfade d3">
+      <a href="#portfolio" class="btn btn-g magnetic">Explore Our Work</a>
+      <button class="btn btn-o magnetic" data-open-enquiry>Start a Project</button>
+    </div>
+    <div class="hero-tags hfade d3" aria-label="Services">
+      <span>Business websites</span><span>Landing pages</span><span>Redesigns</span><span>Portfolio sites</span>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about" aria-labelledby="aboutTitle">
+  <div class="wrap split">
+    <div class="rv">
+      <span class="eyebrow">About PIXEL &amp; CODE</span>
+      <h2 class="h2" id="aboutTitle">A creative website design and development studio.</h2>
+      <p class="lead">PIXEL &amp; CODE designs and builds websites for businesses that want to look credible and work well on every device. Every project is handled directly, from the first conversation to launch.</p>
+      <ul class="about-points">
+        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></span><div><strong>Clear scope before work starts</strong><span>You approve the pages, features and timeline in writing.</span></div></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><div><strong>Responsive by default</strong><span>Every site is tested on phones, tablets and desktops.</span></div></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></span><div><strong>Built for speed and search</strong><span>Clean code, fast loading and a solid SEO foundation.</span></div></li>
+      </ul>
+    </div>
+    <div class="stat-row rv" style="--d:120ms">
+      <div class="tile"><div class="n">3</div><b>Clear packages</b><p>Small, medium and large websites with fixed prices.</p></div>
+      <div class="tile"><div class="n">1:1</div><b>Direct communication</b><p>You work with the studio, not a ticketing queue.</p></div>
+      <div class="tile"><div class="n">2</div><b>Revision rounds</b><p>Structured review at design and build stages.</p></div>
+      <div class="tile"><div class="n">100%</div><b>Responsive builds</b><p>Mobile-first layouts on every project.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services" aria-labelledby="svcTitle" style="background:#fff">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">Services</span>
+      <h2 class="h2" id="svcTitle">Websites for every stage of your business.</h2>
+    </div>
+    <div class="svc-grid" id="svcGrid"></div>
+  </div>
+</section>
+
+<!-- Process -->
+<section id="process" class="dark" aria-labelledby="procTitle">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">How we work</span>
+      <h2 class="h2" id="procTitle">From first call to live website.</h2>
+    </div>
+    <ol class="steps">
+      <li class="step rv"><span class="k">STEP 01</span><h3>Discover</h3><p>A short call to understand your business, audience and goals. You receive a written brief.</p></li>
+      <li class="step rv" style="--d:90ms"><span class="k">STEP 02</span><h3>Design</h3><p>Wireframes and visual design for your review. Up to two structured revision rounds.</p></li>
+      <li class="step rv" style="--d:180ms"><span class="k">STEP 03</span><h3>Build &amp; test</h3><p>Responsive development, cross-browser checks and a preview link for your feedback.</p></li>
+      <li class="step rv" style="--d:270ms"><span class="k">STEP 04</span><h3>Launch</h3><p>Deployment, handover of files and a short walkthrough so you can update content.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Portfolio -->
+<section id="portfolio" aria-labelledby="pfTitle">
+  <div class="wrap">
+    <div class="pf-head rv">
+      <div>
+        <span class="eyebrow">Portfolio</span>
+        <h2 class="h2" id="pfTitle">Concept websites</h2>
+      </div>
+      <p class="lead" style="margin-top:0">Four demonstration projects showing the visual direction and structure we can create. These are concept designs, not real client work.</p>
+    </div>
+    <div class="pf-grid" id="pfGrid"></div>
+    <p class="note">All four projects are demonstrations created by PIXEL &amp; CODE. No client names, testimonials or results are shown.</p>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section id="pricing" class="dark" aria-labelledby="priceTitle">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">Pricing</span>
+      <h2 class="h2" id="priceTitle">Simple, fixed website packages.</h2>
+      <p class="lead">Choose the package that fits your business. Prices are shown in Indian Rupees with an approximate US dollar equivalent.</p>
+    </div>
+    <div class="price-grid" id="priceGrid" role="radiogroup" aria-label="Choose a package"></div>
+    <p class="pricing-note">Prices are fixed for the listed scope. Additional pages or features beyond a package's scope are quoted separately after discussion. USD figures are approximate.</p>
+
+    <div class="compare-wrap rv" role="region" aria-labelledby="cmpTitle" tabindex="0">
+      <table class="cmp">
+        <caption class="sr" id="cmpTitle">Package comparison</caption>
+        <thead><tr><th scope="col">Package</th><th scope="col">Price</th><th scope="col">Suitable customer</th><th scope="col">Included deliverables</th><th scope="col">Scope</th><th scope="col"><span class="sr">Action</span></th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row">Small Website</th>
+            <td><span class="inr-s">₹2,999</span><span class="usd-s">approx. $33 USD</span></td>
+            <td class="v">Personal websites, portfolios and simple business websites.</td>
+            <td class="v">Responsive design, contact form, basic SEO setup and handover.</td>
+            <td class="v">Small, single-section website with defined pages.</td>
+            <td class="cta-cell"><button class="btn btn-k" data-choose="Small Website">Choose Small</button></td>
+          </tr>
+          <tr>
+            <th scope="row">Medium Website</th>
+            <td><span class="inr-s">₹4,999</span><span class="usd-s">approx. $55 USD</span></td>
+            <td class="v">Growing businesses needing several sections and more content.</td>
+            <td class="v">Responsive design, multi-section layout, contact and enquiry forms, SEO setup and handover.</td>
+            <td class="v">Multi-section business website with a clearly defined page list.</td>
+            <td class="cta-cell"><button class="btn btn-k" data-choose="Medium Website">Choose Medium</button></td>
+          </tr>
+          <tr>
+            <th scope="row">Large Website</th>
+            <td><span class="inr-s">₹7,999</span><span class="usd-s">approx. $87 USD</span></td>
+            <td class="v">Established businesses with larger sites and more advanced sections.</td>
+            <td class="v">Everything in Medium, plus advanced sections, extended page structure, and priority handover.</td>
+            <td class="v">Larger multi-page website with an agreed page structure.</td>
+            <td class="cta-cell"><button class="btn btn-k" data-choose="Large Website">Choose Large</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" aria-labelledby="contactTitle">
+  <div class="wrap contact-grid">
+    <div class="rv dark" style="background:transparent">
+      <span class="eyebrow">Contact</span>
+      <h2 class="h2" id="contactTitle" style="color:var(--black)">Tell us about your project.</h2>
+      <p class="lead">Choose a package, fill in the short enquiry, then send it by email or WhatsApp. Nothing is sent until you choose one of those options.</p>
+      <div class="channel" style="color:var(--black)">
+        <a class="chan" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=Pixelcode3125%40gmail.com&amp;su=PIXEL%20%26%20CODE%20enquiry" target="_blank" rel="noopener" style="background:var(--black);color:var(--white)">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+          <span><small>Gmail</small><b>Pixelcode3125@gmail.com</b></span>
+        </a>
+        <button type="button" class="btn btn-g" data-copy="gmail" style="justify-self:start;color:var(--white);border-color:var(--line-d)">Copy Gmail address</button>
+        <a class="chan ph" href="#" data-icloud style="background:var(--black);color:var(--white)" aria-describedby="icNote">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+          <span><small>iCloud</small><b id="icloudTxt">[ICLOUD EMAIL — TO BE ADDED]</b></span>
+        </a>
+        <button type="button" class="btn btn-g" data-copy="icloud" style="justify-self:start;color:var(--white);border-color:var(--line-d)">Copy iCloud address</button>
+        <p id="icNote" class="hint" style="color:#9a9a9a">Set your iCloud address in the CONFIG block of the page script to activate this link.</p>
+        <a class="chan" id="waLink" href="#" target="_blank" rel="noopener" data-wa style="background:var(--black);color:var(--white)">
+          <span class="ico" style="background:#25D366;color:#fff"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1112 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 01-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.8 11.8 11.8 0 004.5 4c2.2.9 2.6.7 3.1.7.5 0 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1 0-.1-.2-.2-.4-.3z"/></svg></span>
+          <span><small>WhatsApp</small><b>Chat with us on WhatsApp</b></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="rv" style="--d:120ms">
+      <div class="form-card" id="enquiryCard">
+        <div id="enquiryFlow">
+          <div class="steps-ind" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+          <div class="stepcount" id="stepCount">Step 1 of 3</div>
+          <h3 id="stepTitle">About you</h3>
+          <form id="enqForm" novalidate>
+            <div class="stage" data-stage="1">
+              <div class="field"><label for="fName">Full name</label><input id="fName" name="name" autocomplete="name" required><div class="err" data-err="fName"></div></div>
+              <div class="field"><label for="fEmail">Email address</label><input id="fEmail" name="email" type="email" autocomplete="email" required><div class="err" data-err="fEmail"></div></div>
+              <div class="field"><label for="fBiz">Business name</label><input id="fBiz" name="business" autocomplete="organization" required><div class="err" data-err="fBiz"></div></div>
+            </div>
+            <div class="stage" data-stage="2" hidden>
+              <div class="field"><label for="fType">Website type</label>
+                <select id="fType" name="type" required>
+                  <option value="">Choose a type</option>
+                  <option>Small business website</option><option>Medium business website</option><option>Large multi-page website</option><option>Landing page</option><option>Website redesign</option><option>Portfolio website</option><option>Responsive website development</option><option>Other / not sure</option>
+                </select><div class="err" data-err="fType"></div></div>
+              <div class="field"><label for="fPkg">Selected package</label>
+                <select id="fPkg" name="pkg" required>
+                  <option value="">Choose a package</option><option>Small Website — ₹2,999</option><option>Medium Website — ₹4,999</option><option>Large Website — ₹7,999</option><option>Not sure yet</option>
+                </select><div class="err" data-err="fPkg"></div></div>
+              <div class="field"><label for="fTime">Expected timeline</label>
+                <select id="fTime" name="timeline" required>
+                  <option value="">Choose a timeline</option><option>As soon as possible</option><option>Within 2–4 weeks</option><option>1–2 months</option><option>Flexible</option>
+                </select><div class="err" data-err="fTime"></div></div>
+            </div>
+            <div class="stage" data-stage="3" hidden>
+              <div class="field"><label for="fReq">Project requirements</label><textarea id="fReq" name="requirements" required placeholder="Describe your business, the pages you need, and any features or examples you like."></textarea><div class="err" data-err="fReq"></div><span class="hint">At least 20 characters.</span></div>
+            </div>
+            <div class="form-actions" id="stageActions">
+              <button type="button" class="btn btn-back" id="btnBack" hidden>Back</button>
+              <button type="submit" class="btn btn-k" id="btnNext">Next</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="enquiryReview" hidden>
+          <h3>Review your enquiry</h3>
+          <dl class="review" id="reviewList"></dl>
+          <p class="disclaim"><strong>Nothing is sent yet.</strong> This page has no server. Choose how you would like to send your enquiry below. The message is only delivered when you send it from your email app or WhatsApp.</p>
+          <div class="delivery">
+            <a class="btn btn-o" id="sendMail" href="#" target="_blank" rel="noopener">Send by email (Gmail)</a>
+            <a class="btn btn-k" id="sendWa" href="#" target="_blank" rel="noopener">Send by WhatsApp</a>
+            <button class="btn btn-back" id="editEnq" type="button">Edit answers</button>
+          </div>
+        </div>
+
+        <div class="confirm" id="enquiryConfirm" role="status" aria-live="polite">
+          <span class="stepcount">Ready</span>
+          <h3>Your message is ready to send</h3>
+          <p class="disclaim">Your email or WhatsApp app should now be open with the enquiry filled in. If it did not open, copy the details and send them to Pixelcode3125@gmail.com.</p>
+          <div class="form-actions"><button class="btn btn-back" id="startOver" type="button">Start a new enquiry</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" aria-labelledby="faqTitle" style="background:#fff;padding-top:3rem">
+  <div class="wrap">
+    <span class="eyebrow">FAQ</span>
+    <h2 class="h2" id="faqTitle">Common questions</h2>
+    <div class="faq">
+      <details><summary>How long does a website take?</summary><p>Timelines depend on the package and how quickly content and feedback are provided. We agree on a timeline in writing before work begins.</p></details>
+      <details><summary>How many revisions are included?</summary><p>Each package includes structured revision rounds at the design and build stages. Requests beyond the agreed rounds are quoted separately.</p></details>
+      <details><summary>How do payments work?</summary><p>Payments are made in milestones agreed in your proposal, such as a start payment, a payment at design approval and a final payment before launch.</p></details>
+      <details><summary>Can I update my website myself?</summary><p>Yes. We provide a short walkthrough at handover so you can change text and images without technical help.</p></details>
+      <details><summary>Is the price in rupees or dollars?</summary><p>Packages are priced in Indian Rupees. The US dollar amounts shown are approximate equivalents for reference.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <span class="logo" style="color:#fff">
+          <svg class="sym" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="12" height="12" fill="#FF7138"/><rect x="18" y="2" width="12" height="12" fill="#F7F6F3"/><rect x="2" y="18" width="12" height="12" fill="#F7F6F3"/><rect x="18" y="18" width="12" height="12" fill="#FF7138"/></svg>
+          <span>PIXEL<span class="amp"> &amp; </span>CODE</span>
+        </span>
+        <p class="foot-tag">From Pixels to Possibilities. A creative website design and development studio.</p>
+      </div>
+      <div><h4>Navigate</h4><ul><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li><li><a href="#" data-open-enquiry>Start a project</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:Pixelcode3125@gmail.com">Pixelcode3125@gmail.com</a></li><li><a href="#" data-wa>WhatsApp</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> PIXEL &amp; CODE. All rights reserved.</span>
+      <span><a href="#" data-info="privacy">Privacy</a><a href="#" data-info="terms">Terms</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- Project modal -->
+<div class="modal" id="projModal" aria-hidden="true">
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="pmTitle" tabindex="-1">
+    <button class="modal-x" data-close aria-label="Close project details">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+    <div id="pmBody"></div>
+  </div>
+</div>
+
+<!-- Info modal -->
+<div class="modal info-modal" id="infoModal" aria-hidden="true">
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="imTitle" tabindex="-1">
+    <button class="modal-x" data-close aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+    <div id="imBody"></div>
+  </div>
+</div>
+
+<!-- Enquiry modal (quick entry from CTA buttons) -->
+<div class="modal" id="enqModal" aria-hidden="true">
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="emTitle" tabindex="-1">
+    <button class="modal-x" data-close aria-label="Close enquiry">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+    <h2 id="emTitle" style="font-size:1.6rem;margin-bottom:.5rem;padding-right:2.5rem">Start a project</h2>
+    <p class="lead" style="margin-top:.25rem;font-size:.95rem">Fill in the enquiry form in the contact section, or go there now.</p>
+    <div class="modal-actions"><a href="#contact" class="btn btn-o" data-go-contact>Go to enquiry form</a></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<a class="wa-fl" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Chat with PIXEL and CODE on WhatsApp" data-wa>
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1112 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 01-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.8 11.8 11.8 0 004.5 4c2.2.9 2.6.7 3.1.7.5 0 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1 0-.1-.2-.2-.4-.3z"/></svg>
+</a>
+
+<script>
+/* ===== CONFIG — edit contact details here ===== */
+const CONFIG = {
+  brand: "PIXEL & CODE",
+  gmail: "Pixelcode3125@gmail.com",
+  icloud: "adarsh128@icloud.com",                 // ← ADD your iCloud address here, e.g. "name@icloud.com". Leave "" until supplied.
+  whatsapp: "",               // ← ADD your WhatsApp number in international format, digits only (e.g. 919876543210). Leave "" until supplied.
+};
+/* ============================================== */
+
+const PACKAGES = [
+  { id: "Small Website",  inr: "₹2,999", usd: "$33",  who: "Personal websites, portfolios and simple business websites.", items: ["Responsive design (mobile, tablet, desktop)", "Up to 5 pages", "Contact form", "Basic SEO setup", "Handover walkthrough"] },
+  { id: "Medium Website", inr: "₹4,999", usd: "$55",  who: "Growing businesses with several sections and more content.", items: ["Responsive multi-section layout", "Up to 10 pages", "Contact and enquiry forms", "SEO setup", "Two revision rounds", "Handover walkthrough"], featured: true },
+  { id: "Large Website",  inr: "₹7,999", usd: "$87",  who: "Established businesses with larger, multi-page websites.", items: ["Everything in Medium", "Up to 20 pages", "Advanced sections and layouts", "Extended SEO setup", "Priority handover"] }
+];
+
+const SERVICES = [
+  { t: "Small business websites", d: "A clean, professional site that tells customers who you are and how to reach you.", i: "M4 12l4 4 8-8" },
+  { t: "Medium business websites", d: "Multi-section websites for growing businesses with more services and content.", i: "M4 6h16M4 12h16M4 18h10" },
+  { t: "Large multi-page websites", d: "Larger websites with many pages, structured navigation and advanced sections.", i: "M3 5h7v6H3zM14 5h7v6h-7zM3 15h7v4H3zM14 15h7v4h-7z" },
+  { t: "Landing pages", d: "Focused single pages designed to explain an offer and invite a clear action.", i: "M12 3v18M5 9l7-6 7 6" },
+  { t: "Website redesign", d: "Modernise an outdated site with better layout, speed and mobile experience.", i: "M4 12a8 8 0 1114 5.3M20 8v4h-4" },
+  { t: "Responsive website development", d: "Sites that adapt cleanly to every screen size, from phones to large monitors.", i: "M4 5h10v8H4zM16 9h4v10h-4z" },
+  { t: "Portfolio websites", d: "A showcase site for photographers, designers, creators and freelancers.", i: "M4 4h16v12H4zM8 20h8" },
+  { t: "Business websites", d: "Professional websites that build trust and make it easy to contact your team.", i: "M3 21V9l9-6 9 6v12M9 21v-6h6v6" }
+];
+
+const PROJECTS = [
+  { id: "noire", name: "NOIRÉ", cat: "Luxury brand", year: "2026", tag: "Concept",
+    desc: "A luxury brand website concept with a restrained, editorial feel. Large imagery, generous whitespace and a slow, deliberate pace.",
+    tech: ["Semantic HTML", "CSS grid", "Responsive images", "Vanilla JavaScript"],
+    decisions: ["Dark, high-contrast palette to suggest exclusivity.", "Serif-led display type paired with a neutral sans for legibility.", "Minimal navigation to keep focus on the product story."],
+    a: "#1b1b1b", b: "#8a6d3b", preview: "noire" },
+  { id: "nexora", name: "NEXORA", cat: "Business", year: "2026", tag: "Concept",
+    desc: "A modern business website concept built around clear services, credibility sections and a single strong call to action.",
+    tech: ["Semantic HTML", "CSS custom properties", "Form validation", "Vanilla JavaScript"],
+    decisions: ["Services presented as a scannable grid.", "Clear contact path placed in the header and footer.", "Neutral palette with one accent colour for buttons."],
+    a: "#0f2a3d", b: "#2f8fbf", preview: "nexora" },
+  { id: "forme", name: "FORME", cat: "Architecture & interiors", year: "2025", tag: "Concept",
+    desc: "A website concept for an architecture and interior design studio, with a gallery-first layout and calm typography.",
+    tech: ["Semantic HTML", "CSS grid", "Lazy-loaded images", "Vanilla JavaScript"],
+    decisions: ["Gallery layout gives the work room to lead.", "Warm neutral palette inspired by natural materials.", "Long-form project descriptions for context."],
+    a: "#3a3128", b: "#c4a77d", preview: "forme" },
+  { id: "monte", name: "MONTE", cat: "Restaurant", year: "2025", tag: "Concept",
+    desc: "A restaurant website concept with a menu-first structure, opening hours and a simple reservation prompt.",
+    tech: ["Semantic HTML", "CSS grid", "Accessible menu structure", "Vanilla JavaScript"],
+    decisions: ["Menu sections are easy to scan on a phone.", "Opening hours and address are visible without scrolling.", "Warm, appetising colours with strong contrast for text."],
+    a: "#3d1c14", b: "#d9643a", preview: "monte" }
+];
+
+/* ---------- Helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+const isWaReady = () => CONFIG.whatsapp && /^\d{8,15}$/.test(CONFIG.whatsapp);
+const isIcReady = () => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(CONFIG.icloud || "");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove("show"), 3200);
+}
+
+/* ---------- Loader ---------- */
+(function loader() {
+  const bar = $("#lf"), num = $("#ln"), loader = $("#loader");
+  const start = performance.now(), dur = reduced ? 1 : 1200;
+  const step = now => {
+    const p = Math.min((now - start) / dur, 1);
+    const e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+    const v = Math.round(e * 100);
+    bar.style.width = v + "%";
+    num.textContent = v + "%";
+    if (p < 1) requestAnimationFrame(step);
+    else setTimeout(() => {
+      loader.classList.add("out");
+      document.body.classList.remove("loading");
+      $("#hero").classList.add("ready");
+      setTimeout(() => loader.remove(), 1000);
+    }, 200);
+  };
+  requestAnimationFrame(step);
+})();
+
+/* ---------- Render content ---------- */
+$("#svcGrid").innerHTML = SERVICES.map(s => `
+  <article class="svc rv">
+    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="${s.i}"/></svg></span>
+    <h3>${esc(s.t)}</h3>
+    <p>${esc(s.d)}</p>
+  </article>`).join("");
+
+$("#pfGrid").innerHTML = PROJECTS.map((p, i) => `
+  <article class="pcard rv" style="--d:${i * 90}ms">
+    <div class="thumb" aria-hidden="true">
+      <div class="shape" style="background:linear-gradient(135deg, ${p.a} 0%, ${p.b} 100%)"></div>
+      <span class="tag">Concept demo</span>
+    </div>
+    <div class="body">
+      <span class="cat">${esc(p.cat)} — ${esc(p.year)}</span>
+      <h3>${esc(p.name)}</h3>
+      <p>${esc(p.desc)}</p>
+      <button class="open" data-project="${p.id}" aria-label="View details and preview of ${esc(p.name)}">View project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></button>
+    </div>
+  </article>`).join("");
+
+$("#priceGrid").innerHTML = PACKAGES.map(p => `
+  <div class="plan rv ${p.featured ? "featured" : ""}" role="radio" tabindex="0" aria-checked="false" data-pkg="${esc(p.id)}">
+    ${p.featured ? '<span class="badge">Most chosen</span>' : ""}
+    <h3>${esc(p.id)}</h3>
+    <p class="who">${esc(p.who)}</p>
+    <div class="price">
+      <span class="inr">${p.inr}</span>
+      <span class="usd">approx. ${p.usd} USD</span>
+    </div>
+    <ul>${p.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+    <div class="select">
+      <button class="btn ${p.featured ? "btn-o" : "btn-g"}" data-choose="${esc(p.id)}" tabindex="-1">Choose ${esc(p.id.split(" ")[0])}</button>
+      <span class="sel" style="display:block;margin-top:.6rem;font-size:.85rem;min-height:1.1em"></span>
+    </div>
+  </div>`).join("");
+
+/* ---------- Scroll: header state, reveal ---------- */
+const header = $("#top");
+const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 40);
+onScroll();
+window.addEventListener("scroll", onScroll, { passive: true });
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  });
+}, { threshold: .12, rootMargin: "0px 0px -6% 0px" });
+$$(".rv").forEach(el => io.observe(el));
+
+/* ---------- Smooth in-page links ---------- */
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  const href = a.getAttribute("href");
+  if (href === "#" || href.length < 2) return;
+  const target = document.querySelector(href);
+  if (!target) return;
+  e.preventDefault();
+  closeMenu();
+  const top = target.getBoundingClientRect().top + window.scrollY - 70;
+  window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
+  history.replaceState(null, "", href);
+});
+
+/* ---------- Modal focus helper ---------- */
+let lastFocus = null;
+function openModal(el) {
+  lastFocus = document.activeElement;
+  el.classList.add("open");
+  el.setAttribute("aria-hidden", "false");
+  document.body.classList.add("modal-open");
+  document.body.style.overflow = "hidden";
+  const panel = el.querySelector(".modal-panel");
+  setTimeout(() => { const f = panel.querySelector("button,a,input,select,textarea"); (f || panel).focus(); }, 60);
+}
+function closeModal(el) {
+  el.classList.remove("open");
+  el.setAttribute("aria-hidden", "true");
+  if (!$$(".modal.open").length) {
+    document.body.classList.remove("modal-open");
+    document.body.style.overflow = "";
+  }
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+function trapFocus(e, el) {
+  if (e.key !== "Tab") return;
+  const f = $$("button:not([disabled]),a[href],input,select,textarea", el).filter(x => x.offsetParent !== null);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+}
+document.addEventListener("keydown", e => {
+  const open = $(".modal.open");
+  if (open) {
+    if (e.key === "Escape") closeModal(open);
+    else trapFocus(e, open);
+  }
+  if (e.key === "Escape" && header && $("#mmenu").classList.contains("open")) closeMenu();
+});
+$$(".modal").forEach(m => {
+  m.addEventListener("click", e => { if (e.target === m) closeModal(m); });
+  m.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => closeModal(m)));
+});
+
+/* ---------- Project modal ---------- */
+const projModal = $("#projModal");
+function previewHTML(p) {
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(p.name)} — concept preview</title>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:${p.a};color:#fff}header{padding:1.25rem 1.5rem;display:flex;justify-content:space-between;font-size:.9rem}
+.hero{min-height:70vh;display:grid;place-items:center;text-align:center;padding:2rem;background:linear-gradient(135deg,${p.a},${p.b})}
+h1{font-size:clamp(2.5rem,8vw,5rem);margin:0;letter-spacing:-.03em}p{max-width:42ch;margin:1rem auto;opacity:.9}
+.cards{display:grid;gap:1rem;padding:2rem 1.5rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.cards div{background:rgba(255,255,255,.1);padding:1.25rem;border-radius:14px}
+footer{padding:1.5rem;text-align:center;font-size:.8rem;opacity:.7}</style></head><body>
+<header><strong>${esc(p.name)}</strong><span>Concept demo</span></header>
+<section class="hero"><div><h1>${esc(p.name)}</h1><p>${esc(p.desc)}</p></div></section>
+<section class="cards"><div>Section one</div><div>Section two</div><div>Section three</div></section>
+<footer>Concept preview by PIXEL &amp; CODE. Not a real client website.</footer></body></html>`;
+}
+function openProject(id) {
+  const p = PROJECTS.find(x => x.id === id);
+  if (!p) return;
+  $("#pmBody").innerHTML = `
+    <span class="eyebrow">${esc(p.cat)} — ${esc(p.year)}</span>
+    <h2 id="pmTitle" style="font-size:clamp(2rem,6vw,2.8rem);margin-top:.6rem">${esc(p.name)}</h2>
+    <div class="proj-shot" aria-hidden="true"><div class="shape" style="background:linear-gradient(135deg, ${p.a}, ${p.b})"></div><span class="tagc">Concept demonstration</span></div>
+    <div class="proj-info">
+      <div><h4>Project overview</h4><p>${esc(p.desc)}</p></div>
+      <div><h4>Technologies</h4><div class="chips">${p.tech.map(t => `<span>${esc(t)}</span>`).join("")}</div></div>
+      <div style="grid-column:1/-1"><h4>Design decisions</h4><ul>${p.decisions.map(d => `<li>${esc(d)}</li>`).join("")}</ul></div>
+    </div>
+    <p class="concept-note"><strong>Concept demonstration.</strong> ${esc(p.name)} is a demonstration project created by PIXEL &amp; CODE. It is not a real client website and does not represent a real business.</p>
+    <div class="modal-actions">
+      <button class="btn btn-o" id="pvBtn">Open live preview</button>
+      <button class="btn btn-k" data-open-enquiry-from-modal>Start a similar project</button>
+    </div>`;
+  $("#pvBtn").addEventListener("click", () => {
+    const blob = new Blob([previewHTML(p)], { type: "text/html" });
+    const url = URL.createObjectURL(blob);
+    const w = window.open(url, "_blank", "noopener");
+    if (!w) toast("Pop-up blocked. Allow pop-ups for this page to open the preview.");
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  });
+  $("[data-open-enquiry-from-modal]").addEventListener("click", () => {
+    closeModal(projModal);
+    setTimeout(() => goEnquiry(), 80);
+  });
+  openModal(projModal);
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-project]");
+  if (b) openProject(b.dataset.project);
+});
+
+/* ---------- Info modal ---------- */
+const INFO = {
+  privacy: { t: "Privacy", b: "This website does not collect or store your information on a server. The enquiry form prepares a message on your device. It is only sent when you choose to send it by email or WhatsApp. Add your full privacy policy here before launch." },
+  terms: { t: "Terms", b: "Prices shown are for the listed packages. Final scope, payment milestones and revision rounds are confirmed in a written proposal before work starts. Add your full terms here before launch." }
+};
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-info]");
+  if (!a) return;
+  e.preventDefault();
+  const i = INFO[a.dataset.info];
+  $("#imBody").innerHTML = `<h3 id="imTitle">${i.t}</h3><p>${esc(i.b)}</p>`;
+  openModal($("#infoModal"));
+});
+
+/* ---------- Mobile menu ---------- */
+const mmenu = $("#mmenu"), menuBtn = $("#menuBtn");
+function openMenu() {
+  mmenu.classList.add("open");
+  mmenu.setAttribute("aria-hidden", "false");
+  menuBtn.setAttribute("aria-expanded", "true");
+  document.body.style.overflow = "hidden";
+  setTimeout(() => $("#menuClose").focus(), 80);
+}
+function closeMenu() {
+  if (!mmenu.classList.contains("open")) return;
+  mmenu.classList.remove("open");
+  mmenu.setAttribute("aria-hidden", "true");
+  menuBtn.setAttribute("aria-expanded", "false");
+  if (!$(".modal.open")) document.body.style.overflow = "";
+  menuBtn.focus();
+}
+menuBtn.addEventListener("click", () => mmenu.classList.contains("open") ? closeMenu() : openMenu());
+$("#menuClose").addEventListener("click", closeMenu);
+$$("#mmenu [data-link]").forEach(a => a.addEventListener("click", closeMenu));
+$$('#mmenu [data-open-enquiry]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); closeMenu(); setTimeout(goEnquiry, 350); }));
+
+/* ---------- CTA routing ---------- */
+function goEnquiry() {
+  const target = $("#contact");
+  window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 70, behavior: reduced ? "auto" : "smooth" });
+  setTimeout(() => $("#fName").focus({ preventScroll: true }), 600);
+}
+$$("[data-open-enquiry]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); goEnquiry(); }));
+
+/* ---------- Contact links ---------- */
+function setupContacts() {
+  $$("[data-wa]").forEach(a => {
+    if (isWaReady()) {
+      a.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hello PIXEL & CODE, I would like to discuss a website project.")}`;
+      a.removeAttribute("aria-disabled");
+    } else {
+      a.href = "#contact";
+      a.setAttribute("aria-disabled", "true");
+      a.addEventListener("click", e => {
+        e.preventDefault();
+        toast("WhatsApp number not set yet. Email us at Pixelcode3125@gmail.com.");
+      });
+    }
+  });
+  const ic = $("[data-icloud]");
+  const icTxt = $("#icloudTxt");
+  if (isIcReady()) {
+    ic.href = `mailto:${CONFIG.icloud}?subject=${encodeURIComponent("PIXEL & CODE enquiry")}`;
+    icTxt.textContent = CONFIG.icloud;
+    $("#icNote").remove();
+  } else {
+    ic.href = "#contact";
+    ic.setAttribute("aria-disabled", "true");
+    ic.addEventListener("click", e => { e.preventDefault(); toast("iCloud address not set yet. Use the Gmail address above."); });
+  }
+  $$('a[href^="mailto:Pixelcode3125"]').forEach(a => a.href = a.getAttribute("href"));
+}
+setupContacts();
+$("#year").textContent = new Date().getFullYear();
+
+/* ---------- Package selection ---------- */
+const planEls = $$(".plan");
+let chosenPkg = "";
+function selectPkg(id) {
+  chosenPkg = id;
+  planEls.forEach(el => {
+    const on = el.dataset.pkg === id;
+    el.setAttribute("aria-checked", on ? "true" : "false");
+    el.querySelector(".sel").textContent = on ? "✓ Selected for your enquiry" : "";
+  });
+  const opt = Array.from($("#fPkg").options).find(o => o.text.startsWith(id));
+  if (opt) $("#fPkg").value = opt.value;
+}
+planEls.forEach(el => {
+  el.addEventListener("click", e => {
+    if (e.target.closest("button")) return;
+    selectPkg(el.dataset.pkg);
+  });
+  el.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectPkg(el.dataset.pkg); }
+  });
+});
+$$("[data-choose]").forEach(b => b.addEventListener("click", e => {
+  e.preventDefault();
+  selectPkg(b.dataset.choose);
+  goEnquiry();
+  toast(`${b.dataset.choose} selected. Complete the enquiry to continue.`);
+}));
+
+/* ---------- Services card spotlight ---------- */
+$$(".svc").forEach(c => c.addEventListener("pointermove", e => {
+  const r = c.getBoundingClientRect();
+  c.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
+  c.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
+}));
+
+/* ---------- Magnetic buttons (desktop only) ---------- */
+if (finePointer && !reduced) {
+  $$(".magnetic").forEach(b => {
+    b.addEventListener("pointermove", e => {
+      const r = b.getBoundingClientRect();
+      const x = (e.clientX - r.left - r.width / 2) * .2;
+      const y = (e.clientY - r.top - r.height / 2) * .25;
+      b.style.transform = `translate(${x}px, ${y}px)`;
+    });
+    b.addEventListener("pointerleave", () => b.style.transform = "");
+  });
+}
+
+/* ---------- Enquiry form (multi-step, validated) ---------- */
+const form = $("#enqForm");
+let stage = 1;
+const stageTitles = ["About you", "Your project", "Requirements"];
+const stageEls = $$(".stage", form);
+const btnBack = $("#btnBack"), btnNext = $("#btnNext");
+
+function render() {
+  stageEls.forEach(s => s.hidden = Number(s.dataset.stage) !== stage);
+  $("#stepCount").textContent = `Step ${stage} of 3`;
+  $("#stepTitle").textContent = stageTitles[stage - 1];
+  $$(".steps-ind i").forEach((i, idx) => i.classList.toggle("on", idx < stage));
+  btnBack.hidden = stage === 1;
+  btnNext.textContent = stage === 3 ? "Review enquiry" : "Next";
+}
+
+function fieldErr(input, msg) {
+  input.setAttribute("aria-invalid", msg ? "true" : "false");
+  const slot = document.querySelector(`[data-err="${input.id}"]`);
+  if (slot) slot.textContent = msg || "";
+}
+function validateField(input) {
+  const v = input.value.trim();
+  if (input.required && !v) return "This field is required.";
+  if (input.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return "Enter a valid email address.";
+  if (input.name === "name" && v.length < 2) return "Enter your full name.";
+  if (input.name === "requirements" && v.length < 20) return "Please add at least 20 characters so we understand your project.";
+  return "";
+}
+function validateStage() {
+  let ok = true, first = null;
+  $$("input,select,textarea", stageEls[stage - 1]).forEach(inp => {
+    const msg = validateField(inp);
+    fieldErr(inp, msg);
+    if (msg) { ok = false; if (!first) first = inp; }
+  });
+  if (first) first.focus();
+  return ok;
+}
+form.addEventListener("input", e => {
+  const inp = e.target;
+  if (inp.getAttribute("aria-invalid") === "true") fieldErr(inp, validateField(inp));
+});
+btnBack.addEventListener("click", () => { stage = Math.max(1, stage - 1); render(); });
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  if (!validateStage()) return;
+  if (stage < 3) { stage++; render(); $("input,select,textarea", stageEls[stage - 1])?.focus(); return; }
+  showReview();
+});
+
+function getData() {
+  return {
+    name: $("#fName").value.trim(),
+    email: $("#fEmail").value.trim(),
+    business: $("#fBiz").value.trim(),
+    type: $("#fType").value,
+    pkg: $("#fPkg").value,
+    timeline: $("#fTime").value,
+    requirements: $("#fReq").value.trim()
+  };
+}
+function buildMessage(d) {
+  return [
+    "PIXEL & CODE — Project enquiry",
+    "",
+    "Name: " + d.name,
+    "Email: " + d.email,
+    "Business: " + d.business,
+    "Website type: " + d.type,
+    "Selected package: " + d.pkg,
+    "Timeline: " + d.timeline,
+    "",
+    "Requirements:",
+    d.requirements
+  ].join("\n");
+}
+function showReview() {
+  const d = getData();
+  $("#reviewList").innerHTML = [
+    ["Name", d.name], ["Email", d.email], ["Business", d.business],
+    ["Website type", d.type], ["Package", d.pkg], ["Timeline", d.timeline], ["Requirements", d.requirements]
+  ].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
+
+  const msg = buildMessage(d);
+  const subject = `PIXEL & CODE enquiry — ${d.business}`;
+  $("#sendMail").href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONFIG.gmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
+
+  const waBtn = $("#sendWa");
+  if (isWaReady()) {
+    waBtn.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+    waBtn.removeAttribute("aria-disabled");
+    waBtn.style.display = "";
+  } else {
+    waBtn.href = "#";
+    waBtn.setAttribute("aria-disabled", "true");
+    waBtn.style.opacity = ".5";
+  }
+  $("#enquiryFlow").hidden = true;
+  $("#enquiryConfirm").classList.remove("show");
+  $("#enquiryReview").hidden = false;
+  $("#sendMail").focus();
+}
+$("#sendMail").addEventListener("click", () => {
+  setTimeout(() => {
+    $("#enquiryReview").hidden = true;
+    $("#enquiryConfirm").classList.add("show");
+  }, 300);
+});
+$("#sendWa").addEventListener("click", e => {
+  if ($("#sendWa").getAttribute("aria-disabled") === "true") {
+    e.preventDefault();
+    toast("WhatsApp number not set yet. Use the email option instead.");
+    return;
+  }
+  setTimeout(() => {
+    $("#enquiryReview").hidden = true;
+    $("#enquiryConfirm").classList.add("show");
+  }, 300);
+});
+$("#editEnq").addEventListener("click", () => {
+  $("#enquiryReview").hidden = true;
+  $("#enquiryFlow").hidden = false;
+  stage = 3; render();
+});
+$("#startOver").addEventListener("click", () => {
+  form.reset();
+  $$("[aria-invalid]", form).forEach(i => i.removeAttribute("aria-invalid"));
+  $$("[data-err]").forEach(s => s.textContent = "");
+  $("#enquiryConfirm").classList.remove("show");
+  $("#enquiryFlow").hidden = false;
+  stage = 1; render();
+  chosenPkg = ""; planEls.forEach(el => { el.setAttribute("aria-checked","false"); el.querySelector(".sel").textContent = ""; });
+});
+
+render();
+/* ---------- Copy address buttons ---------- */
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-copy]");
+  if (!b) return;
+  e.preventDefault();
+  const v = b.dataset.copy === "gmail" ? CONFIG.gmail : CONFIG.icloud;
+  let ok = false;
+  try { await navigator.clipboard.writeText(v); ok = true; }
+  catch (_) {
+    const t = document.createElement("textarea");
+    t.value = v; t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select();
+    try { ok = document.execCommand("copy"); } catch (__) {}
+    t.remove();
+  }
+  toast(ok ? "Address copied: " + v : "Could not copy automatically. Address: " + v);
+});
+</script>
+</body>
+</html>
